@@ -144,32 +144,32 @@ function escape(string $value): string
                 Reset filters
             </button>
         </form>
-        <div class="table-wrap">
-            <table aria-labelledby="products-title">
-                <thead>
-                    <tr>
-                        <th scope="col">Product</th>
-                        <th scope="col">SKU</th>
-                        <th scope="col">Category</th>
-                        <th scope="col" class="number">Unit price</th>
-                        <th scope="col" class="number">Quantity</th>
-                        <th scope="col">Stock status</th>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="products-title">
+            <table role="table" aria-labelledby="products-title">
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th role="columnheader" scope="col">Product</th>
+                        <th role="columnheader" scope="col">SKU</th>
+                        <th role="columnheader" scope="col">Category</th>
+                        <th role="columnheader" scope="col" class="number">Unit price</th>
+                        <th role="columnheader" scope="col" class="number">Quantity</th>
+                        <th role="columnheader" scope="col">Stock status</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody role="rowgroup">
                     <?php foreach ($products as $product): ?>
-                        <tr data-status="<?= $product['status'] ?>">
-                            <th scope="row">
+                        <tr data-status="<?= $product['status'] ?>" role="row">
+                            <th role="rowheader" scope="row">
                                 <svg class="thumbnail" aria-hidden="true" fill="<?= escape($product['color']) ?>">
                                     <use href="#<?= escape($product['icon']) ?>"/>
                                 </svg>
                                 <?= escape($product['name']) ?>
                             </th>
-                            <td class="sku"><?= escape($product['sku']) ?></td>
-                            <td class="category"><?= escape($product['category']) ?></td>
-                            <td class="number">$<?= number_format($product['price'], 2) ?></td>
-                            <td class="number"><?= $product['quantity'] ?></td>
-                            <td><span class="badge <?= $product['status'] ?>"><?= $statuses[$product['status']] ?></span></td>
+                            <td role="cell" class="sku" data-label="SKU"><?= escape($product['sku']) ?></td>
+                            <td role="cell" class="category" data-label="Category"><?= escape($product['category']) ?></td>
+                            <td role="cell" class="number" data-label="Unit price">$<?= number_format($product['price'], 2) ?></td>
+                            <td role="cell" class="number" data-label="Quantity"><?= $product['quantity'] ?></td>
+                            <td role="cell"><span class="badge <?= $product['status'] ?>"><?= $statuses[$product['status']] ?></span></td>
                         </tr>
                     <?php endforeach ?>
                 </tbody>

@@ -32,6 +32,7 @@ statusFilter.addEventListener('change', filterProducts);
 document.querySelector('#reset').addEventListener('click', () => {
     search.value = '';
     category.value = '';
+    statusFilter.value = '';
     filterProducts();
 });
 
