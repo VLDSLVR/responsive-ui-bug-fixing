@@ -1,5 +1,7 @@
 # Trailstock — Inventory Dashboard
 
+**[Live Demo](https://vldslvr.github.io/responsive-ui-bug-fixing/)**
+
 Trailstock is an independent portfolio demo that simulates a small bug-fixing assignment on an existing inventory dashboard. The outdoor shop and its 14 products are fictional. This project was created for practice and does not represent commercial client work.
 
 PHP 8.3 renders the HTML5 dashboard and calculates stock totals. CSS Grid and media queries handle the layout. Vanilla JavaScript filters products by name, category and stock status. The summary always covers the full catalog.
