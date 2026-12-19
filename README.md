@@ -32,6 +32,18 @@ php -S 127.0.0.1:8000
 
 Open [Trailstock](http://127.0.0.1:8000/) in a browser. Press Ctrl+C to stop the server. No database, external packages or build step is required.
 
+## Build the static demo
+
+From the project root, run the following command with Bash and PHP 8.3 installed.
+
+```sh
+./scripts/build-demo.sh
+```
+
+Open `docs/index.html` directly in a browser to preview the demo. The PHP app calculates stock statuses and totals on each request. The static page captures them at build time and uses the same CSS and interactive JavaScript filters without a PHP server. Rebuild after changing the template, catalog or assets.
+
+The output is ready for GitHub Pages to serve from `/docs` on `main`. The script preserves `docs/screenshots/` and does not publish anything.
+
 ## Compare versions
 
 The `baseline` tag contains the three intentional defects. The `fixed` tag contains the corrected implementation. To inspect the changes without switching branches, run
